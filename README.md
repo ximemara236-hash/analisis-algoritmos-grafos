@@ -34,7 +34,7 @@ javac -encoding UTF-8 -d out src/*.java
 java -cp out Main
 ~~~
 
-[Main.java](src/Main.java) muestra un menú para elegir el ejemplo. Cada clase también tiene su propio main(). En Visual Studio Code o NetBeans basta con abrir el proyecto y ejecutar Main.java.
+[Main.java](src/Main.java) muestra un menú para elegir el ejemplo o el análisis empírico. Cada clase también tiene su propio main(). En Visual Studio Code o NetBeans basta con abrir el proyecto y ejecutar Main.java.
 
 ## Estructura
 
@@ -45,7 +45,8 @@ analisis-algoritmos-grafos/
 │   ├── BfsEvacuacion.java
 │   ├── DfsDeadlock.java
 │   ├── DijkstraRedCampus.java
-│   └── AStarRobotCosecha.java
+│   ├── AStarRobotCosecha.java
+│   └── AnalisisEmpirico.java
 ├── salidas/      salida de cada programa (.txt)
 ├── docs/         informe final (Word) y presentación (PPTX)
 ├── .gitignore
@@ -116,6 +117,16 @@ A Economía conviene ir por cuatro saltos de 10 Gbps (costo 13) y no por dos de 
 | A* ponderado (g + 3h) | 49,04 | 26 | No |
 
 A* llega al mismo óptimo que Dijkstra con 59,6 % menos nodos. Inflar la heurística reduce aún más el trabajo, pero la ruta sale 52,9 % más cara.
+
+## Análisis empírico
+
+[AnalisisEmpirico.java](src/AnalisisEmpirico.java) complementa la complejidad teórica con mediciones sobre grafos grandes:
+
+1. **Crecimiento:** tiempo de los cuatro algoritmos en grillas de hasta 1500 × 1500 celdas.
+2. **Estructura de datos en Dijkstra:** arreglo simple contra montículo binario, en grafos dispersos y densos.
+3. **Heurística de A\*:** nodos expandidos y costo de la ruta con distintos pesos de h.
+
+Se ejecuta con la opción 6 del menú. Los tiempos dependen de la computadora.
 
 ## Documentación
 
