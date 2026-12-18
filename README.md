@@ -10,6 +10,7 @@ Cuatro problemas reales resueltos con cuatro algoritmos de grafos, implementados
 | Facultad / Escuela | Ingeniería Industrial, Ingeniería Informática |
 | Curso | Análisis de Algoritmos (SI3337), semestre 2026-2 |
 | Alumna | Madrid Ramos, Ximena Anthonella |
+| Docente | Walter Paiva Ayala |
 
 ## Contenido
 
@@ -46,7 +47,7 @@ analisis-algoritmos-grafos/
 │   ├── DijkstraRedCampus.java
 │   └── AStarRobotCosecha.java
 ├── salidas/      salida de cada programa (.txt)
-├── docs/         informe final (PDF) y presentación (PPTX)
+├── docs/         informe final (Word) y presentación (PPTX)
 ├── .gitignore
 └── README.md
 ~~~
