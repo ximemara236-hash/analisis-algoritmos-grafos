@@ -1,0 +1,91 @@
+==============================================================
+ BFS MULTIORIGEN - Plan de evacuacion por lluvias (Piura)
+==============================================================
+Mapa del barrio  (R=refugio, #=manzana, ~=inundado, letras=familias)
+
+      0  1  2  3  4  5  6  7  8  9 10 11 12 13 14 15
+ 0    R  .  .  #  .  .  .  .  ~  ~  .  .  .  .  .  B
+ 1    .  #  .  #  .  #  #  .  ~  ~  .  #  #  .  #  .
+ 2    .  #  .  .  .  .  .  .  ~  ~  H  .  #  .  .  .
+ 3    .  #  #  #  #  .  #  .  ~  ~  #  .  #  .  #  .
+ 4    A  .  .  .  #  .  #  .  .  G  .  ~  .  .  #  .
+ 5    #  #  .  .  #  .  #  #  #  #  .  ~  #  .  #  R
+ 6    .  .  .  #  .  .  .  .  .  #  .  ~  #  .  .  .
+ 7    .  #  .  #  .  #  #  #  .  #  .  ~  #  #  #  .
+ 8    .  #  .  .  .  #  C  #  .  .  .  ~  .  .  #  D
+ 9    .  #  #  #  .  #  ~  #  .  #  #  #  #  #  .  .
+10    .  .  .  .  R  #  E  ~  .  .  .  .  .  .  .  F
+
+Expansion por niveles (cada nivel = 1 cuadra mas lejos):
+  Nivel  0:   3 celdas
+  Nivel  1:   6 celdas
+  Nivel  2:   7 celdas
+  Nivel  3:   8 celdas
+  Nivel  4:   9 celdas
+  Nivel  5:  10 celdas
+  Nivel  6:  11 celdas
+  Nivel  7:  10 celdas
+  Nivel  8:   8 celdas
+  Nivel  9:   5 celdas
+  Nivel 10:   6 celdas
+  Nivel 11:   6 celdas
+  Nivel 12:   4 celdas
+  Nivel 13:   3 celdas
+  Nivel 14:   3 celdas
+  Nivel 15:   1 celdas
+
+Mapa de distancias (cuadras hasta el refugio mas cercano):
+
+      0  1  2  3  4  5  6  7  8  9 10 11 12 13 14 15
+ 0    0  1  2  #  8  9 10 11  ~  ~ 10  9  8  7  6  5
+ 1    1  #  3  #  7  #  # 10  ~  ~ 11  #  #  6  #  4
+ 2    2  #  4  5  6  7  8  9  ~  ~ 12 13  #  5  4  3
+ 3    3  #  #  #  #  8  # 10  ~  ~  # 14  #  6  #  2
+ 4    4  5  6  7  #  7  # 11 12 13 14  ~  6  5  #  1
+ 5    #  #  7  8  #  6  #  #  #  # 15  ~  #  4  #  0
+ 6    8  7  6  #  4  5  6  7  8  # 14  ~  #  3  2  1
+ 7    7  #  5  #  3  #  #  #  9  # 13  ~  #  #  #  2
+ 8    6  #  4  3  2  #  X  # 10 11 12  ~  X  X  #  3
+ 9    5  #  #  #  1  #  ~  # 11  #  #  #  #  #  5  4
+10    4  3  2  1  0  #  X  ~ 12 11 10  9  8  7  6  5
+
+RUTAS DE EVACUACION
+--------------------------------------------------------------
+Familia B en (0,15) -> Refugio en (5,15) | 5 cuadras
+   Ruta: (0,15)(1,15)(2,15)(3,15)(4,15)(5,15)
+Familia H en (2,10) -> Refugio en (5,15) | 12 cuadras
+   Ruta: (2,10)(1,10)(0,10)(0,11)(0,12)(0,13)(0,14)(0,15)(1,15)(2,15)(3,15)(4,15)(5,15)
+Familia A en (4,0) -> Refugio en (0,0) | 4 cuadras
+   Ruta: (4,0)(3,0)(2,0)(1,0)(0,0)
+Familia G en (4,9) -> Refugio en (0,0) | 13 cuadras
+   Ruta: (4,9)(4,8)(4,7)(3,7)(2,7)(2,6)(2,5)(2,4)(2,3)(2,2)(1,2)(0,2)(0,1)(0,0)
+Familia D en (8,15) -> Refugio en (5,15) | 3 cuadras
+   Ruta: (8,15)(7,15)(6,15)(5,15)
+Familia F en (10,15) -> Refugio en (5,15) | 5 cuadras
+   Ruta: (10,15)(9,15)(8,15)(7,15)(6,15)(5,15)
+
+FAMILIAS AISLADAS (sin ruta por tierra, enviar bote de rescate):
+   Familia C
+   Familia E
+
+Ruta dibujada (*) de la familia mas lejana: G
+
+      0  1  2  3  4  5  6  7  8  9 10 11 12 13 14 15
+ 0    R  *  *  #  .  .  .  .  ~  ~  .  .  .  .  .  B
+ 1    .  #  *  #  .  #  #  .  ~  ~  .  #  #  .  #  .
+ 2    .  #  *  *  *  *  *  *  ~  ~  H  .  #  .  .  .
+ 3    .  #  #  #  #  .  #  *  ~  ~  #  .  #  .  #  .
+ 4    A  .  .  .  #  .  #  *  *  G  .  ~  .  .  #  .
+ 5    #  #  .  .  #  .  #  #  #  #  .  ~  #  .  #  R
+ 6    .  .  .  #  .  .  .  .  .  #  .  ~  #  .  .  .
+ 7    .  #  .  #  .  #  #  #  .  #  .  ~  #  #  #  .
+ 8    .  #  .  .  .  #  C  #  .  .  .  ~  .  .  #  D
+ 9    .  #  #  #  .  #  ~  #  .  #  #  #  #  #  .  .
+10    .  .  .  .  R  #  E  ~  .  .  .  .  .  .  .  F
+
+ANALISIS DE COMPLEJIDAD
+--------------------------------------------------------------
+Celdas transitables V = 104 | Vertices procesados = 100
+Aristas revisadas E = 353 (cota 4V = 416)
+Tiempo teorico: O(V + E)   Espacio: O(V)
+Tiempo medido: 2.828 ms

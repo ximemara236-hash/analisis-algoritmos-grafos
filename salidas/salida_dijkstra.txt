@@ -1,0 +1,74 @@
+==============================================================
+ DIJKSTRA - Tabla de enrutamiento OSPF del campus
+==============================================================
+Enlaces (costo OSPF = 10000 Mbps / ancho de banda):
+  Core-Central       <-> DataCenter            10G  costo   1
+  Core-Central       <-> Fac-Ing-Industrial     1G  costo  10
+  Core-Central       <-> Biblioteca             1G  costo  10
+  DataCenter         <-> Lab-Informatica       10G  costo   1
+  Fac-Ing-Industrial <-> Lab-Informatica        1G  costo  10
+  Biblioteca         <-> Fac-Economia         100M  costo 100
+  Fac-Ing-Industrial <-> Fac-Economia           1G  costo  10
+  Lab-Informatica    <-> Fac-Medicina           1G  costo  10
+  Fac-Economia       <-> Fac-Medicina           1G  costo  10
+  Fac-Medicina       <-> Fac-Agronomia        100M  costo 100
+  Fac-Economia       <-> Admision               1G  costo  10
+  Admision           <-> Fac-Agronomia          1G  costo  10
+  DataCenter         <-> Residencia            10G  costo   1
+  Residencia         <-> Admision              10G  costo   1
+  Biblioteca         <-> Residencia           100M  costo 100
+
+TRAZA (orden en que Dijkstra fija cada router):
+  Paso  1: fija Core-Central       (costo   0) | relaja: DataCenter=1 Fac-Ing-Industrial=10 Biblioteca=10
+  Paso  2: fija DataCenter         (costo   1) | relaja: Lab-Informatica=2 Residencia=2
+  Paso  3: fija Lab-Informatica    (costo   2) | relaja: Fac-Medicina=12
+  Paso  4: fija Residencia         (costo   2) | relaja: Admision=3
+  Paso  5: fija Admision           (costo   3) | relaja: Fac-Economia=13 Fac-Agronomia=13
+  Paso  6: fija Fac-Ing-Industrial (costo  10) | relaja: -
+  Paso  7: fija Biblioteca         (costo  10) | relaja: -
+  Paso  8: fija Fac-Medicina       (costo  12) | relaja: -
+  Paso  9: fija Fac-Agronomia      (costo  13) | relaja: -
+  Paso 10: fija Fac-Economia       (costo  13) | relaja: -
+
+TABLA DE ENRUTAMIENTO de Core-Central
+  Destino            Costo  Siguiente salto    Ruta completa
+  DataCenter         1      DataCenter         Core-Central > DataCenter
+  Fac-Ing-Industrial 10     Fac-Ing-Industrial Core-Central > Fac-Ing-Industrial
+  Biblioteca         10     Biblioteca         Core-Central > Biblioteca
+  Lab-Informatica    2      DataCenter         Core-Central > DataCenter > Lab-Informatica
+  Fac-Economia       13     DataCenter         Core-Central > DataCenter > Residencia > Admision > Fac-Economia
+  Fac-Medicina       12     DataCenter         Core-Central > DataCenter > Lab-Informatica > Fac-Medicina
+  Fac-Agronomia      13     DataCenter         Core-Central > DataCenter > Residencia > Admision > Fac-Agronomia
+  Admision           3      DataCenter         Core-Central > DataCenter > Residencia > Admision
+  Residencia         2      DataCenter         Core-Central > DataCenter > Residencia
+
+##############################################################
+ FALLA: se corta la fibra DataCenter <-> Residencia
+ OSPF inunda el aviso (LSA) y cada router vuelve a ejecutar Dijkstra
+##############################################################
+
+TABLA DE ENRUTAMIENTO de Core-Central
+  Destino            Costo  Siguiente salto    Ruta completa
+  DataCenter         1      DataCenter         Core-Central > DataCenter
+  Fac-Ing-Industrial 10     Fac-Ing-Industrial Core-Central > Fac-Ing-Industrial
+  Biblioteca         10     Biblioteca         Core-Central > Biblioteca
+  Lab-Informatica    2      DataCenter         Core-Central > DataCenter > Lab-Informatica
+  Fac-Economia       20     Fac-Ing-Industrial Core-Central > Fac-Ing-Industrial > Fac-Economia
+  Fac-Medicina       12     DataCenter         Core-Central > DataCenter > Lab-Informatica > Fac-Medicina
+  Fac-Agronomia      40     Fac-Ing-Industrial Core-Central > Fac-Ing-Industrial > Fac-Economia > Admision > Fac-Agronomia
+  Admision           30     Fac-Ing-Industrial Core-Central > Fac-Ing-Industrial > Fac-Economia > Admision
+  Residencia         31     Fac-Ing-Industrial Core-Central > Fac-Ing-Industrial > Fac-Economia > Admision > Residencia
+
+Rutas que cambiaron tras la falla:
+  Fac-Economia       costo  13 ->  20   nueva ruta: Core-Central > Fac-Ing-Industrial > Fac-Economia
+  Fac-Agronomia      costo  13 ->  40   nueva ruta: Core-Central > Fac-Ing-Industrial > Fac-Economia > Admision > Fac-Agronomia
+  Admision           costo   3 ->  30   nueva ruta: Core-Central > Fac-Ing-Industrial > Fac-Economia > Admision
+  Residencia         costo   2 ->  31   nueva ruta: Core-Central > Fac-Ing-Industrial > Fac-Economia > Admision > Residencia
+
+ANALISIS DE COMPLEJIDAD
+--------------------------------------------------------------
+V = 10 routers, E = 15 enlaces (30 aristas dirigidas)
+Extracciones del monticulo: 10 | Relajaciones exitosas: 9
+Tiempo: O((V + E) log V) con cola de prioridad binaria
+        O(V^2) con arreglo simple (mejor solo si el grafo es muy denso)
+Espacio: O(V + E)

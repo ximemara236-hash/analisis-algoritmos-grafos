@@ -1,0 +1,52 @@
+================================================================
+ ANALISIS EMPIRICO - BFS, DFS, Dijkstra y A*
+================================================================
+Java 21.0.4 | 12 nucleos | semilla 42 | mediana de 7 corridas (+5 de calentamiento)
+
+E1. CRECIMIENTO: grillas n x n, 4 vecinos, 20% obstaculos, costos 1..9
+    tiempo en ms (mediana) | normalizado = ns por unidad de la cota teorica
+----------------------------------------------------------------------------------------------------
+     n          V          E |      BFS      DFS   Dijkstra       A* |    BFS/    DFS/    Dij/
+                             |       ms       ms         ms       ms |   (V+E)   (V+E) (V+E)lgV
+----------------------------------------------------------------------------------------------------
+   250      50122     160194 |      3.1      4.0        8.8      8.6 |   14.92   19.03    2.69
+   500     200103     639274 |      7.4     16.5       32.2     42.9 |    8.78   19.64    2.18
+   750     450188    1439628 |     16.6     38.2       77.5     68.1 |    8.77   20.22    2.18
+  1000     800467    2560756 |     31.4     76.5      143.2    145.7 |    9.36   22.77    2.17
+  1250    1250952    4002706 |     47.7    110.8      232.7    245.5 |    9.09   21.10    2.19
+  1500    1801468    5765322 |     66.9    152.6      352.3    349.1 |    8.84   20.16    2.24
+----------------------------------------------------------------------------------------------------
+Pendiente log(tiempo) vs log(V):  BFS = 0.88  DFS = 1.03  Dijkstra = 1.03  A* = 1.02
+  (1.00 = lineal; un factor log V agregaria ~0.07 en este rango de tamanos)
+Monticulo de Dijkstra en la grilla 1000 x 1000: maximo 1899 entradas para V = 800467 (raiz de V = 894)
+  El monticulo solo guarda la frontera, que en una grilla crece como el perimetro (~ raiz de V):
+  cada operacion cuesta log(frontera), no log V.
+
+E2. ESTRUCTURA DE DATOS EN DIJKSTRA: arreglo O(V^2 + E) vs monticulo O((V + E) log V)
+-------------------------------------------------------------------------------
+Grafo           V          E |   Arreglo ms Monticulo ms |       Gana
+-------------------------------------------------------------------------------
+disperso     1000       5000 |          3.8          0.8 | mont. x4.8
+disperso     2000      10000 |          4.9          0.6 | mont. x8.4
+disperso     4000      20000 |         20.7          1.5 | mont. x13.5
+disperso     8000      40000 |         86.3          2.2 | mont. x39.0
+disperso    16000      80000 |        369.1          5.5 | mont. x67.5
+denso         500     124993 |          0.4          1.1 | arreg. x2.9
+denso        1000     499322 |          1.9          3.9 | arreg. x2.0
+denso        2000    1998387 |          8.2         16.2 | arreg. x2.0
+denso        3000    4499386 |         18.9         33.5 | arreg. x1.8
+-------------------------------------------------------------------------------
+  Disperso: cada vertice tiene 5 aristas. Denso: cada par dirigido existe con prob. 0.5.
+
+E3. HEURISTICA DE A*: grilla 1000 x 1000 (V = 800467), de (0,0) a (999,999)
+    f = g + w*h, con h = distancia Manhattan (admisible: el costo minimo por celda es 1)
+-----------------------------------------------------------------------------------------
+Variante               Expandidos    % de V     Costo   Costo/C*    Cota w*C*       ms
+-----------------------------------------------------------------------------------------
+Dijkstra (w = 0)           798804     99.8%      2330      1.000       optimo    148.6
+A* (w = 1)                 629403     78.6%      2330      1.000       optimo    145.4
+A* ponderado w = 1.5         7112      0.9%      2546      1.093       cumple      2.7
+A* ponderado w = 2.0         4390      0.5%      2835      1.217       cumple      2.2
+A* ponderado w = 3.0         3101      0.4%      3162      1.357       cumple      1.9
+A* ponderado w = 5.0         2692      0.3%      3709      1.592       cumple      2.6
+-----------------------------------------------------------------------------------------

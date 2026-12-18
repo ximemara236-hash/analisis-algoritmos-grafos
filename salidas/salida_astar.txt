@@ -1,0 +1,65 @@
+==============================================================
+ A* - Robot de cosecha de mango en un fundo de Piura
+==============================================================
+Terreno: .=sendero(1) m=tierra(3) a=acequia(6) T=arbol #=caseta
+      0  1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18 19 20
+ 0    S  .  .  .  .  .  .  T  .  .  .  .  T  .  .  .  .  T  .  .  .
+ 1    .  T  T  .  .  T  .  .  .  T  .  .  .  .  T  .  .  .  .  .  .
+ 2    .  .  m  m  m  m  m  m  m  m  m  m  m  m  m  m  m  .  T  .  .
+ 3    T  .  m  m  m  m  m  m  m  m  m  m  m  m  m  m  m  .  .  .  .
+ 4    .  .  m  m  m  m  m  m  m  m  m  m  m  m  m  m  m  .  .  T  .
+ 5    .  T  m  m  m  m  a  a  a  a  a  a  m  m  m  m  m  .  .  .  .
+ 6    .  .  m  m  m  m  a  a  #  #  a  a  m  m  m  m  m  .  T  .  .
+ 7    T  .  m  m  m  m  a  a  #  #  a  a  m  m  m  m  m  .  .  .  .
+ 8    .  .  m  m  m  m  m  m  m  m  m  m  m  m  m  m  m  .  .  T  .
+ 9    .  T  m  m  m  m  m  m  m  m  m  m  m  m  m  m  m  T  .  .  .
+10    .  .  m  m  m  m  m  m  m  m  m  m  m  m  m  m  m  .  .  .  .
+11    .  .  .  T  .  .  .  .  T  .  .  .  .  T  .  .  .  .  .  T  E
+
+RUTA OPTIMA ENCONTRADA POR A*  (* = ruta, o = nodos expandidos)
+      0  1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18 19 20
+ 0    S  *  *  *  *  *  *  T  *  *  *  o  T  *  *  *  .  T  .  .  .
+ 1    o  T  T  o  o  T  *  *  *  T  o  *  *  *  T  o  *  .  .  .  .
+ 2    o  o  o  o  o  o  o  o  o  o  o  o  o  o  m  m  m  *  T  .  .
+ 3    T  o  o  o  o  o  o  o  o  o  m  o  o  m  m  m  m  *  .  .  .
+ 4    o  o  o  o  m  m  m  m  m  m  m  m  m  m  m  m  m  *  o  T  .
+ 5    o  T  o  o  m  m  a  a  a  a  a  a  m  m  m  m  m  *  o  .  .
+ 6    o  o  m  m  m  m  a  a  #  #  a  a  m  m  m  m  m  *  T  .  .
+ 7    T  o  m  m  m  m  a  a  #  #  a  a  m  m  m  m  m  *  .  .  .
+ 8    .  o  m  m  m  m  m  m  m  m  m  m  m  m  m  m  m  o  *  T  .
+ 9    .  T  m  m  m  m  m  m  m  m  m  m  m  m  m  m  m  T  *  .  .
+10    .  .  m  m  m  m  m  m  m  m  m  m  m  m  m  m  m  .  .  *  *
+11    .  .  .  T  .  .  .  .  T  .  .  .  .  T  .  .  .  .  .  T  E
+Ruta: (0,0)(0,1)(0,2)(0,3)(0,4)(0,5)(0,6)(1,6)(1,7)(1,8)(0,8)(0,9)(0,10)(1,11)(1,12)(1,13)(0,13)(0,14)(0,15)(1,16)(2,17)(3,17)(4,17)(5,17)(6,17)(7,17)(8,18)(9,18)(10,19)(10,20)(11,20)
+
+Nodos expandidos por Dijkstra (h = 0), para comparar:
+      0  1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18 19 20
+ 0    S  *  *  *  *  *  *  T  *  *  *  o  T  *  *  *  o  T  o  o  o
+ 1    o  T  T  o  o  T  *  *  *  T  o  *  *  *  T  o  *  o  o  o  o
+ 2    o  o  o  o  o  o  o  o  o  o  o  o  o  o  o  o  o  *  T  o  o
+ 3    T  o  o  o  o  o  o  o  o  o  o  o  o  o  o  o  o  *  o  o  o
+ 4    o  o  o  o  o  o  o  o  o  o  o  o  o  o  o  o  o  *  o  T  o
+ 5    o  T  o  o  o  o  o  o  o  o  o  o  o  o  o  o  o  *  o  o  o
+ 6    o  o  o  o  o  o  o  o  #  #  a  a  o  o  o  o  o  *  T  o  o
+ 7    T  o  o  o  o  o  o  a  #  #  a  a  m  m  m  m  o  *  o  o  o
+ 8    o  o  o  o  o  o  o  o  o  m  m  m  m  m  m  m  o  o  *  T  o
+ 9    o  T  o  o  o  o  o  o  m  m  m  m  m  m  m  m  m  T  *  *  o
+10    o  o  o  o  o  o  o  o  o  m  m  m  m  m  m  m  m  o  o  o  *
+11    o  o  o  T  o  o  o  o  T  .  .  .  .  T  .  .  o  o  o  T  E
+
+COMPARACION DE VARIANTES
+--------------------------------------------------------------
+  Variante                   Costo      Expandidos  Pasos     Tiempo
+  Dijkstra (h = 0)           32.07      188         30        7.189 ms
+  A* (h = octil)             32.07      76          30        0.711 ms
+  A* ponderado (w = 3)       49.04      26          24        0.322 ms
+
+A* expandio 59.6% menos nodos que Dijkstra y obtuvo el MISMO costo optimo.
+A* ponderado fue mas rapido pero su ruta cuesta 49.04 (52.9% peor): pierde optimalidad.
+
+ANALISIS DE COMPLEJIDAD
+--------------------------------------------------------------
+Peor caso (h poco informativa): O((V + E) log V), igual que Dijkstra.
+Con h admisible y consistente: ruta optima y cada nodo se expande a lo sumo una vez.
+Cuanto mas cerca esta h del costo real, menos nodos se expanden.
+Espacio: O(V) (listas abierta y cerrada).

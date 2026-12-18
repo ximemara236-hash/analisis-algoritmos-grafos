@@ -1,0 +1,111 @@
+==============================================================
+ DFS - Deteccion de interbloqueos en la matricula en linea
+==============================================================
+Tabla de bloqueos:
+  Tx   Inicio Tiene (LOCK)               Espera                    
+  T1   100    SEC_ALGORITMOS             SEC_BASEDATOS             
+  T2   105    SEC_BASEDATOS              SEC_REDES                 
+  T3   110    SEC_REDES                  SEC_ALGORITMOS            
+  T4   112    SEC_IA                     SEC_REDES                 
+  T5   115    SEC_SO                     SEC_COMPILADORES          
+  T6   118    SEC_COMPILADORES           SEC_SO                    
+  T7   120    SEC_MATEMATICA             SEC_IA                    
+  T8   125    -                          SEC_MATEMATICA            
+
+---------------- RONDA 1 de deteccion ----------------
+Grafo de espera (Ti -> Tj : Ti espera a Tj):
+  T1 -> T2
+  T2 -> T3
+  T3 -> T1
+  T4 -> T3
+  T5 -> T6
+  T6 -> T5
+  T7 -> T4
+  T8 -> T7
+
+Tiempos de descubrimiento / finalizacion (d/f):
+  T1 : d= 1  f= 6
+  T2 : d= 2  f= 5
+  T3 : d= 3  f= 4
+  T4 : d= 7  f= 8
+  T5 : d= 9  f=12
+  T6 : d=10  f=11
+  T7 : d=13  f=14
+  T8 : d=15  f=16
+Clasificacion de aristas:
+  T1 -> T2 : ARBOL
+  T2 -> T3 : ARBOL
+  T3 -> T1 : RETROCESO  <-- cierra un ciclo
+  T4 -> T3 : CRUCE
+  T5 -> T6 : ARBOL
+  T6 -> T5 : RETROCESO  <-- cierra un ciclo
+  T7 -> T4 : CRUCE
+  T8 -> T7 : CRUCE
+Tiempo DFS: 21.525 ms
+
+>> DEADLOCK DETECTADO. Ciclo: T1 -> T2 -> T3 -> T1
+>> Victima elegida: T3 (la mas joven, inicio=110). ROLLBACK y libera: SEC_REDES
+
+---------------- RONDA 2 de deteccion ----------------
+Grafo de espera (Ti -> Tj : Ti espera a Tj):
+  T1 -> T2
+  T2 -> (no espera a nadie)
+  T4 -> (no espera a nadie)
+  T5 -> T6
+  T6 -> T5
+  T7 -> T4
+  T8 -> T7
+
+Tiempos de descubrimiento / finalizacion (d/f):
+  T1 : d= 1  f= 4
+  T2 : d= 2  f= 3
+  T4 : d= 5  f= 6
+  T5 : d= 7  f=10
+  T6 : d= 8  f= 9
+  T7 : d=11  f=12
+  T8 : d=13  f=14
+Clasificacion de aristas:
+  T1 -> T2 : ARBOL
+  T5 -> T6 : ARBOL
+  T6 -> T5 : RETROCESO  <-- cierra un ciclo
+  T7 -> T4 : CRUCE
+  T8 -> T7 : CRUCE
+Tiempo DFS: 0.111 ms
+
+>> DEADLOCK DETECTADO. Ciclo: T5 -> T6 -> T5
+>> Victima elegida: T6 (la mas joven, inicio=118). ROLLBACK y libera: SEC_COMPILADORES
+
+---------------- RONDA 3 de deteccion ----------------
+Grafo de espera (Ti -> Tj : Ti espera a Tj):
+  T1 -> T2
+  T2 -> (no espera a nadie)
+  T4 -> (no espera a nadie)
+  T5 -> (no espera a nadie)
+  T7 -> T4
+  T8 -> T7
+
+Tiempos de descubrimiento / finalizacion (d/f):
+  T1 : d= 1  f= 4
+  T2 : d= 2  f= 3
+  T4 : d= 5  f= 6
+  T5 : d= 7  f= 8
+  T7 : d= 9  f=10
+  T8 : d=11  f=12
+Clasificacion de aristas:
+  T1 -> T2 : ARBOL
+  T7 -> T4 : CRUCE
+  T8 -> T7 : CRUCE
+Tiempo DFS: 0.079 ms
+
+>> No hay aristas de retroceso: el grafo es ACICLICO. Sin deadlock.
+
+RESULTADO FINAL
+--------------------------------------------------------------
+Transacciones abortadas (se reintentan luego): [T3, T6]
+Orden seguro de confirmacion (COMMIT), por tiempo de finalizacion creciente: T2 T1 T4 T5 T7 T8
+
+ANALISIS DE COMPLEJIDAD
+--------------------------------------------------------------
+V = 8 transacciones, E <= 8 aristas de espera
+Cada DFS: O(V + E). Con r rondas de resolucion: O(r(V + E)).
+Espacio: O(V) para colores, tiempos y pila de recursion.
