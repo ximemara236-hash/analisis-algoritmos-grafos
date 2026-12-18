@@ -1,0 +1,16 @@
+# Compilados de Java
+out/
+bin/
+build/
+dist/
+*.class
+
+# Configuración local de los IDE
+.vscode/
+.idea/
+*.iml
+nbproject/private/
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
